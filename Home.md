@@ -104,3 +104,6 @@ Asennus tehdään lataamalla `dep`-paketti selaimella osoitteesta https://deskto
 
 Tämän jälkeen tehdään päivitys komennolla `sudo apt-get update`.
 Virallisessa ohjeessa asennus tehdään komennolla `sudo apt-get install ./docker-desktop-amd64.deb`, mutta se johtaa virheeseen `E: Unsupported file ./docker-desktop-amd64.deb given on commandline` . Paketin asennus onnistuu kuitenkin graafisen käyttöliittymän kautta valitsemalla tiedosto latauskansiosta ja käynnistämällä asennus hiiren 2-painikkeella.
+
+## Asennus Mac-tietokoneeseen
+Docker Desktop -sovelluksen voi asentaa sekä Intel että M-sarjan siruilla varustettuihin Applen tietokoneisiin Asennusohjeet ja latauslinkit löytyvät Docker:n virallisesta [ohjeesta](https://docs.docker.com/desktop/setup/install/mac-install/).
