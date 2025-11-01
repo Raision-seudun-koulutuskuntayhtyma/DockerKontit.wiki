@@ -1,3 +1,6 @@
+
+<img width="1201" height="524" alt="Kontainerisointi3" src="https://github.com/user-attachments/assets/8ef2b878-d791-4dc1-9c9a-e74fca50ec13" />
+
 # Docker-sovellus
 **Docker** on kontainerisointi- ja ajoympäristö, joka mahdollistaa sovelluksen joustavan virtulisoinnin. Sovellusta varten luodaan Docker-ohjelmiston avulla Linux-ympäristö, johon asennetaan tarvittavat ohjelmointityökalut ja palvelut. Sovelluskehittäjä luo ohjelmakoodista ja sen riippuvuuksista, kuten kirjastoista ja moduuleista Docker **image**:n. Useimmista ohjelmointiympäristöistä on olemassa valmiit imaget, jotka sovelluskehittäjä voi ladata valmiiksi konfiguroituina paketteina **Docker Hub**-palvelusta. Testausta ja tuotantoa varten imagesta luodaan **kontti (container)**, jolla sovellusta ajetaan. Linux-ymäristöissä Docker toimii usein komentoriviltä. Windows- ja Mac-ympäritöissä käytetään pääasiassa **Docker Desktop**-sovellusta, jossa on graafinen käyttöliittymä sovelluksen toimintojen käyttämiseen. Se on asennettavissa myös Linux-koneisiin. Monimutkaisempien sovellusten luomisessa käytetään usein **Docker Compose**-työkalua, jonka avulla useampia kontteja voidaan hallita ja ohjata samalla kertaa, esim. node-sovellusta ja sen PostgreSQL-tietokantaa.
 
