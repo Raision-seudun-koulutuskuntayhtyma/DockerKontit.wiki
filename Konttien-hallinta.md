@@ -1,4 +1,4 @@
+<img alt="PortainerPieni" src="https://github.com/user-attachments/assets/9175091a-806e-49d3-a824-1a4590c253ec" />
 
-<img width="1015" height="410" alt="Portainer" src="https://github.com/user-attachments/assets/518ccd1a-3621-4fad-b7ad-0e52c76885c5" />
 
 # Portainer
