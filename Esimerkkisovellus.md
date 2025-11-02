@@ -11,4 +11,47 @@ Sovelluksen perustiedot ja riippuvuudet selviävät `package.json` ja `package-l
 ```shell
 npm init
 ```
-Komento esittää kysymyksiä sovelluksesta ja repositoriosta. Myöhemmin kirjastojen lisääminen päivittää tiedostoa ja luo tarkemmin riippuvuuksia kuvaavan `package-lock.json`-tiedoston
+Komento esittää kysymyksiä sovelluksesta ja repositoriosta. Myöhemmin kirjastojen lisääminen päivittää tiedostoa ja luo tarkemmin riippuvuuksia kuvaavan `package-lock.json`-tiedoston.
+
+# 3. Riippuvuuksien asentaminen
+Tarvittavat kirjastot asennetaan heti kun on päätetty, mitä kirjastoja sovelluksessa käytetään. Asennus tapahtuu `npm install`- komentojen avulla:
+
+```shell
+npm install express expres-handlebars
+npm install pg pg-pool
+```
+Riippuvuuksien lisäämisen jälkeen `package.json`-tiedosto näyttää seuraavalta
+
+```json
+{
+  "name": "dockerkontit",
+  "version": "1.0.0",
+  "description": "Esimerkkisovellus docker-konttien rakentamisesta",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Raision-seudun-koulutuskuntayhtyma/DockerKontit.git"
+  },
+  "keywords": [
+    "Node.js",
+    "Docker",
+    "Postgresql"
+  ],
+  "author": "MikaV",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Raision-seudun-koulutuskuntayhtyma/DockerKontit/issues"
+  },
+  "homepage": "https://github.com/Raision-seudun-koulutuskuntayhtyma/DockerKontit#readme",
+  "dependencies": {
+    "express": "^5.1.0",
+    "express-handlebars": "^8.0.3",
+    "pg": "^8.16.3",
+    "pg-pool": "^3.10.1"
+  }
+}
+
+```
