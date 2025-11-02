@@ -14,3 +14,18 @@ Perinteisessä ratkaisussa asentamiseen tarvitaan runsaasti aikaa ja erilaisia k
 Molemmissa virtualisointitekniikoissa tarvitaan taltioita ja verkkoja, joiden avulla virtualisoidut sovellukset pystyvät keskustelemaan keskenään sekä isäntäkäyttöjärjestelmän kanssa. Virtuaalisen verkon avulla sovellukset pystyvät lähettämään dataa toisilleen ja se mahdollistaa myös käyttäjien kommunikoinnin sovellusten kanssa vaikkpa selaimen avulla. Terminologia vaihtelee virtulisointialustojen tai kontainerisointisovellusten välillä. Verkkoa voidaan kutsua virtuaaliverkoksi (Virtual Network) tai virtuaalikytkimeksi (Virtual Switch) tai siitä voidaan yksinkertaisesti käyttää pelkkää nimitystä verkko (Network). Virtuaalikoneet tai kontit saattavat myös tarvita yhteisiä taltioita datan tallentamiseen ja lukemiseen. Taltiosta käytetään yleensä termiä Volume tai Virtual Disk. Erityisesti Docker-sovelluksissa on taltioilla on merkittävä rooli datan säilyvyyden ylläpitämisessä.
 
 Perinteisissä virtuaalikoneissa voidaan määritellä lähes kaikki fyysisen laitteiston komponentit virtuaalikoneen käyttöön. On myös mahdollista joissakin tapauksissa käyttää virtuaalikoneessa laitteita, joita ei ole fyysisessä laitteistossa. Kontainerisoidut sovellukset sen sijaan eivät yleensä käytä muita resursseja kuin verkkoja ja taltioita.
+
+# Kontainerisoinnin käsitteitä
+Konttipohjaiseen virtualisointiin liittyy joukko käsitteitä, jotka on hyvä tuntea ohjeiden ja konfiguraatiotiedostojen ymmärtämiseksi. Keskeiset Docker-ympäristön käsitteet on lueteltu seuraavassa taulukossa.
+
+| Käsite | Merkitys tai tarkoitus |
+|---|---|
+Image | Levykuva: tiedosto, joka sisältää tiedot kontin muodostamista varten
+Container | Levykuvan perusteella rakennettu kontti, joka sisältää halutun sovelluksen ja sen riippuvuudet
+Run | Luoda uusi kontti levykuvasta
+Start | Käynnistää aiemmin luotu kontti
+Stop | Pysäyttää aiemmin luodun kontin suorittamien
+Volume | Taltio: hakemisto, johon virtualisoitu sovellus voi tallentaa pysyvästi isäntäkäyttöjärjestelmässä
+Pull | Ladata levykuva Docker Hub -repositoriosta
+Push | Ladata levykuva Docker Hub -repositorioon
+Stats | Tiedot kontin käyttämistä järjestelmäresursseista
