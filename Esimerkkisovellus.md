@@ -14,7 +14,7 @@ npm init
 Komento esittää kysymyksiä sovelluksesta ja repositoriosta. Myöhemmin kirjastojen lisääminen päivittää tiedostoa ja luo tarkemmin riippuvuuksia kuvaavan `package-lock.json`-tiedoston.
 
 # 3. Riippuvuuksien asentaminen
-Tarvittavat kirjastot asennetaan heti kun on päätetty, mitä kirjastoja sovelluksessa käytetään. Asennus tapahtuu `npm install`- komentojen avulla:
+Tarvittavat kirjastot asennetaan heti, kun on päätetty, mitä kirjastoja sovelluksessa käytetään. Asennus tapahtuu `npm install`- komentojen avulla:
 
 ```shell
 npm install express expres-handlebars
