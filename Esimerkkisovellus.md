@@ -7,4 +7,8 @@ Kokonaisen sovelluksen luomiseen sisältyy monia vaiheita repositorion luomisest
 Ensimmäisenä luodaan etärepositorio Githubiin ja kloonataan se paikalliselle koneelle. Jos koneeseen ei ole asennettu Node-ympäsitöä se ladataan osoitteesta https://nodejs.org/en/download/current.
 
 # 2 . Package.json-tiedoston luominen
-Sovelluksen perustiedot ja riippuvuudet selviävät `package.json` ja `package-lock.json`-tiedostojen perusteella. `Package.json`-tiedosto luodaan komennolla `npm init`. Komento esittää kysymyksiä sovelluksesta ja repositoriosta. Myöhemmin kirjastojen lisääminen päivittää tiedostoa ja luo tarkemmin riippuvuuksia kuvaavan `package-lock.json`-tiedoston
+Sovelluksen perustiedot ja riippuvuudet selviävät `package.json` ja `package-lock.json`-tiedostojen perusteella. `Package.json`-tiedosto luodaan komennolla
+```shell
+npm init
+```
+Komento esittää kysymyksiä sovelluksesta ja repositoriosta. Myöhemmin kirjastojen lisääminen päivittää tiedostoa ja luo tarkemmin riippuvuuksia kuvaavan `package-lock.json`-tiedoston
