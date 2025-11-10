@@ -64,7 +64,17 @@ Levykuvan dokumentaatiossa kerrotaan, mitä ympäristömuuttujia tarvitaan. Tiet
 
 <img alt="Ympäristömuuttujan määritys" src="https://github.com/user-attachments/assets/36d1decb-2500-40e2-85f5-f4b67a41d1eb" />
 
-# 5. Ohjemakoodin kirjoittaminen
-Kirjoitetaan ohjelmakoodi normaaliin tapaan. Tietokantaan ja portteihin liittyvät asetukset määritellään `.env`-tiedostoon
+# 5. Ympäristömuuttujat
+Tietokantaan ja portteihin liittyvät asetukset määritellään `.env`-tiedostoon ja dokumentoidaan ne `development`-haaran ohjeisiin:
 
-# 6. Ympäristömuuttujat
+| Ympristömuuttuja | Arvo | Käyttötarkoitus |
+|---|---|---|
+`POSTGRESQL_HOST` | `localhost` | Kontainerisoidun PostgreSQL-palvelimen IP-osoite tai nimi 
+`POSTGRESQL_USER` | `postgres` | Käyttäjätunnus jolla muodostetaan yhteys PostgreSQL-palvelimeen 
+`POSTGRESQL_DB` | `kontit` | Sovelluksen käyttämän tietokannan nimi, johon yhteys muodostetaan
+`POSTGRESQL_USER_PORT` | `5434` | PostgreSQL-kontin julkaistu porttinumero
+`APP_CONTAINER_PORT` | `8080` | Sovelluksen porttinumero kontissa
+`APP_USER_PORT` | `8080` | Sovelluksen ulospäin näkyvä porttinumero
+
+# 6. Koodin kirjoittaminen
+Kirjoitetaan ohjelmakoodi ja tehdään siihen tarvittavat viittaukset ympäristömuuttujiin.
