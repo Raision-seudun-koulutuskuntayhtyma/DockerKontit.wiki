@@ -71,10 +71,24 @@ Tietokantaan ja portteihin liittyvät asetukset määritellään `.env`-tiedosto
 |---|---|---|
 `POSTGRESQL_HOST` | `localhost` | Kontainerisoidun PostgreSQL-palvelimen IP-osoite tai nimi 
 `POSTGRESQL_USER` | `postgres` | Käyttäjätunnus jolla muodostetaan yhteys PostgreSQL-palvelimeen 
+`POSTGRESQL_USER_PASSWORD` | `Q2werty7` | Salasana `postgres`-käyttäjätunnukselle
 `POSTGRESQL_DB` | `kontit` | Sovelluksen käyttämän tietokannan nimi, johon yhteys muodostetaan
 `POSTGRESQL_USER_PORT` | `5434` | PostgreSQL-kontin julkaistu porttinumero
 `APP_CONTAINER_PORT` | `8080` | Sovelluksen porttinumero kontissa
 `APP_USER_PORT` | `8080` | Sovelluksen ulospäin näkyvä porttinumero
+
+Jotta `.env`-tiedostoa voidaan lukea, tarvitaan .env-kirjaston asennus komennolla `npm install dotenv`. Kirjaston asennuksen jälkeen moduuleihin, jotka käyttävät `.env`-tiedoston muuttujia, lisätään kirjaston lataus ja ympäristömuuttujien alustusfunktio, joka lukee ympäristömuuttujat .env`tiedostosta:
+
+```javascript
+// Library for handling .env variables
+const dotenv = require('dotenv');
+
+...
+
+// Intialize .env to access variables
+dotenv.config();
+
+```
 
 # 6. Koodin kirjoittaminen
 Kirjoitetaan ohjelmakoodi ja tehdään siihen tarvittavat viittaukset ympäristömuuttujiin.
