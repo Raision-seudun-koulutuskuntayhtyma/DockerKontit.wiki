@@ -91,4 +91,32 @@ dotenv.config();
 ```
 
 # 6. Koodin kirjoittaminen
-Kirjoitetaan ohjelmakoodi ja tehdään siihen tarvittavat viittaukset ympäristömuuttujiin.
+
+Kirjoitetaan ohjelmakoodi ja tehdään siihen tarvittavat viittaukset ympäristömuuttujiin. Seuraavassa esimerkissä luetaan tietokantayhteyden tiedot ympäristömuuttujista:
+
+```javascript
+// SETTINGS
+// --------
+
+// Initialize .env for use
+dotenv.config();
+
+// Read environment variables from .env
+const HOST = process.env.POSTGRESQL_HOST
+const PORT = process.env.POSTGRESQL_USER_PORT
+const DATABASE= process.env.POSTGRESQL_DB
+const USER = process.env.POSTGRESQL_USER
+const PASSWORD = process.env.POSTGRESQL_USER_PASSWORD
+
+// Database connection settings
+const connection = {
+    host: HOST,
+    port: PORT,
+    database: DATABASE,
+    user: USER,
+    password: PASSWORD
+};
+
+// Create a new Pool object for queries
+const pool = new Pool(connection);
+```
