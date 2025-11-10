@@ -77,7 +77,7 @@ Tietokantaan ja portteihin liittyvät asetukset määritellään `.env`-tiedosto
 `APP_CONTAINER_PORT` | `8080` | Sovelluksen porttinumero kontissa
 `APP_USER_PORT` | `8080` | Sovelluksen ulospäin näkyvä porttinumero
 
-Jotta `.env`-tiedostoa voidaan lukea, tarvitaan .env-kirjaston asennus komennolla `npm install dotenv`. Kirjaston asennuksen jälkeen moduuleihin, jotka käyttävät `.env`-tiedoston muuttujia, lisätään kirjaston lataus ja ympäristömuuttujien alustusfunktio, joka lukee ympäristömuuttujat .env`tiedostosta:
+Jotta `.env`-tiedostoa voidaan lukea, tarvitaan .env-kirjaston asennus komennolla `npm install dotenv`. Kirjaston asennuksen jälkeen moduuleihin, jotka käyttävät `.env`-tiedoston muuttujia, lisätään kirjaston lataus ja ympäristömuuttujien alustusfunktio, joka lukee ympäristömuuttujat `.env`-tiedostosta:
 
 ```javascript
 // Library for handling .env variables
