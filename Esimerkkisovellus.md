@@ -62,5 +62,7 @@ Kehityksen aikana voidaan käyttää joko todellista tietokantapalvelinta tai as
 
 Levykuvan dokumentaatiossa kerrotaan, mitä ympäristömuuttujia tarvitaan. Tietokantapalvelimen pääkäyttäjän salasana pitää määrittää käyttäen muuttujaa `POSTGRES_PASSWORD`
 
+
 <img alt="Ympäristömuuttujan määritys" src="https://github.com/user-attachments/assets/36d1decb-2500-40e2-85f5-f4b67a41d1eb" />
+
 
