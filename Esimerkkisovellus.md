@@ -56,4 +56,11 @@ Riippuvuuksien lisäämisen jälkeen `package.json`-tiedosto näyttää seuraava
 
 ```
 # 4. Kehityksen aikainen tietokantapalvelin
-Kehityksen aikana voidaan käyttää joko todellista tietokantapalvelinta tai asentaa samalla kontainerisoitu palvelin. Sen voi asentaa Docker Hub
+Kehityksen aikana voidaan käyttää joko todellista tietokantapalvelinta tai asentaa samalla kontainerisoitu palvelin. Sen voi asentaa Docker Hub -repositoriosta.
+
+<img alt="Docker Hub" src="https://github.com/user-attachments/assets/062774a7-cf8f-4e6d-9254-eab5126a75b7" />
+
+Levykuvan dokumentaatiossa kerrotaan, mitä ympäristömuuttujia tarvitaan. Tietokantapalvelimen pääkäyttäjän salasana pitää määrittää käyttäen muuttujaa `POSTGRES_PASSWORD`
+
+<img alt="Ympäristömuuttujan määritys" src="https://github.com/user-attachments/assets/36d1decb-2500-40e2-85f5-f4b67a41d1eb" />
+
