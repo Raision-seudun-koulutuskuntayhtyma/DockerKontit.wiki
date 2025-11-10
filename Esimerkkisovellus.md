@@ -55,3 +55,5 @@ Riippuvuuksien lisäämisen jälkeen `package.json`-tiedosto näyttää seuraava
 }
 
 ```
+# 4. Kehityksen aikainen tietokantapalvelin
+Kehityksen aikana voidaan käyttää joko todellista tietokantapalvelinta tai asentaa samalla kontainerisoitu palvelin. Sen voi asentaa Docker Hub
