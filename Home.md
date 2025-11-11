@@ -8,7 +8,9 @@ Virtualisoinnissa luodaan erillinen suojattu ajoympäristö fyysiseen laitteesee
 
 Perinteisessä ratkaisussa asentamiseen tarvitaan runsaasti aikaa ja erilaisia konfiguraatioita joudutaan muokkaamaan käyttööoton yhteydessä. Koska virtuaalikoneeseen asennetaan käyttöjärjestelmä kokonaisuudessaan, resursseja tarvitaan enemmän. Tästä syystä kontainerisointi on lisännyt suosiotaan vaihtoehtoisena virtualisointitekniikkana. HyperVisor-ohjelmiston korvaa konttien ajoympäristönä toimiva ohjelmisto, kuten **Docker** tai **Proxmox**. Siinä luodaan sovelluksia, jotka sisältävät minimalistisen käyttöjärjestelmän, joka koostuu lähinnä Linux-ytimestä. Resursseja tarvitaan vähemmän ja useimmissa tapauksissa voidaan käyttää valmiiksi rakennettuja kontteja, jotka sisältävät halutut palvelut tai ohjelmistoympäristöt. Esim. Node.js tai Python ja palvelut, kuten PostgreSQL ja NGINX löytyvät valmiiksi rakennettuina kontteina, joita voidaan hyödyntää melko vähäisillä konfiguraatiomuutoksilla.
 
-<img alt="Virtualisointi drawio" src="https://github.com/user-attachments/assets/d5f7b698-7297-4926-9efe-d5e9d0c95eb9" />
+
+![virtuaalikone vs kontti](https://github.com/Raision-seudun-koulutuskuntayhtyma/DockerKontit/blob/dev-nodeapp/docs/pictures/ContainerVsVM.png)
+
 
 ## Virtuaalinen laitteisto
 Molemmissa virtualisointitekniikoissa tarvitaan taltioita ja verkkoja, joiden avulla virtualisoidut sovellukset pystyvät keskustelemaan keskenään sekä isäntäkäyttöjärjestelmän kanssa. Virtuaalisen verkon avulla sovellukset pystyvät lähettämään dataa toisilleen ja se mahdollistaa myös käyttäjien kommunikoinnin sovellusten kanssa vaikkpa selaimen avulla. Terminologia vaihtelee virtulisointialustojen tai kontainerisointisovellusten välillä. Verkkoa voidaan kutsua virtuaaliverkoksi (Virtual Network) tai virtuaalikytkimeksi (Virtual Switch) tai siitä voidaan yksinkertaisesti käyttää pelkkää nimitystä verkko (Network). Virtuaalikoneet tai kontit saattavat myös tarvita yhteisiä taltioita datan tallentamiseen ja lukemiseen. Taltiosta käytetään yleensä termiä Volume tai Virtual Disk. Erityisesti Docker-sovelluksissa on taltioilla on merkittävä rooli datan säilyvyyden ylläpitämisessä.
