@@ -69,7 +69,8 @@ Tietokantaan ja portteihin liittyvät asetukset määritellään `.env`-tiedosto
 
 | Ympristömuuttuja | Arvo | Käyttötarkoitus |
 |---|---|---|
-`POSTGRESQL_HOST` | `localhost` | Kontainerisoidun PostgreSQL-palvelimen IP-osoite tai nimi 
+`POSTGRESQL_HOST` | `localhost` tai `postgresql`| Kontainerisoidun PostgreSQL-palvelimen IP-osoite tai nimi. Ennen sovelluskontin luomista `localhost` ja sen jälkeen tietokantatapalvelimen kontin nimi.
+`POSTGRESQL_PORT | `5434` tai `5432` | PostgreSQL-palvelimen porttinumero. Ennen sovelluskontin luomista `5434` ja kontin luomisen jälkeen `5432`.
 `POSTGRESQL_USER` | `postgres` | Käyttäjätunnus jolla muodostetaan yhteys PostgreSQL-palvelimeen 
 `POSTGRESQL_USER_PASSWORD` | `Q2werty7` | Salasana `postgres`-käyttäjätunnukselle
 `POSTGRESQL_DB` | `kontit` | Sovelluksen käyttämän tietokannan nimi, johon yhteys muodostetaan
