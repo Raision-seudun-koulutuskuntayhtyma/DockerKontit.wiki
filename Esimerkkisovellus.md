@@ -1,7 +1,8 @@
 # Sovelluksen luominen
 Kokonaisen sovelluksen luomiseen sisältyy monia vaiheita repositorion luomisesta valmiin monikonttisovelluksen käynnistämiseen ja toiminnan monitorointiin. Seuraavassa vuokaaviossa on keskeiset vaiheet sovelluksen rakentamisessa:
 
-<img alt="VirtualisointiVuo" src="https://github.com/user-attachments/assets/3233651f-1d6d-42ee-8783-9ea2a173316d" />
+
+![Vuokaavio](https://github.com/Raision-seudun-koulutuskuntayhtyma/DockerKontit/blob/dev-nodeapp/docs/pictures/Vuokaavio.png)
 
 # 1. Kehitysympäristön luonti
 Ensimmäisenä luodaan etärepositorio Githubiin ja kloonataan se paikalliselle koneelle. Jos koneeseen ei ole asennettu Node-ympäsitöä se ladataan osoitteesta https://nodejs.org/en/download/current.
