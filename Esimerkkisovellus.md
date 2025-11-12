@@ -208,10 +208,10 @@ CMD [ "node" , "app.js" ]
     
 ```
 # 8. Verkot ja taltiot
-Sovelluksen luominen luo uuden verkon kontteja varten, joten erillistä verkkomääritystä ei tarvita. Jotta tietokantaan tallennetut tiedot eivät poistuisi mahdollisen tietokantakontin uudelleen rakentamisen yhteydessä tarvitaan taltio tietojen pysyvään säilytykseen. Se luodaan **Docker Volume**-taltiona ja sen nimeksi annetaan `db`. Luonti tehdään Docker compose komennolla.
+Sovelluksen luominen luo uuden verkon kontteja varten, joten erillistä verkkomääritystä ei tarvita. Jotta tietokantaan tallennetut tiedot eivät poistuisi mahdollisen tietokantakontin uudelleen rakentamisen yhteydessä, tarvitaan taltio tietojen pysyvään säilytykseen. Se luodaan **Docker Volume**-taltiona ja sen nimeksi annetaan `db`. Luonti tehdään Docker compose komennolla.
 
 # 9. Docker Compose
-Sovelluksen ja sen tietokantapalvelimen kontit luodaan samalla kertaa määrittlemällä `compose.yml`-tiedosto. Siinä kerrotaan mitä kontteja (services) luodaan ja mitä asetuksia ne käyttävät. Tiedoston sisältö on seuraava:
+Sovelluksen ja sen tietokantapalvelimen kontit luodaan samalla kertaa määrittlemällä `compose.yml`-tiedosto. Siinä kerrotaan, mitä kontteja (services) luodaan ja mitä asetuksia ne käyttävät. Tiedoston sisältö on seuraava:
 
 ```yaml
 version: '3.8'
@@ -237,6 +237,6 @@ services:
 volumes:
   db:
 ```
-Jos tietokantapalvelimen levykuvaa ei ole aikaisemmin ladattu, pitää kirjauta Docker Hub -repositorioon. Jos lataus on tehty kontti luodaan aiemmin ladatusta kuvasta. Varsinaisen sovelluksen `app` ohjeissa määritellään `build`-lohkossa juurihakemisto `.` ja tiedosto `Dockerfile` joiden perusteella kontti luodaan. Ympäristömuuttujien hakemiston nimi ja sijainti kerrotaan `env_file`-lohkossa. Jotta sovellus toimisi oikein määritellään, että tietokantopalvelun on oltava käynnissä ennen sovellusta `depends_on`-lohkossa. 
+Jos tietokantapalvelimen levykuvaa ei ole aikaisemmin ladattu, pitää kirjauta Docker Hub -repositorioon. Jos lataus on tehty, kontti luodaan aiemmin ladatusta kuvasta. Varsinaisen sovelluksen `app` ohjeissa määritellään `build`-lohkossa juurihakemisto `.` ja tiedosto `Dockerfile` joiden perusteella kontti luodaan. Ympäristömuuttujien hakemiston nimi ja sijainti kerrotaan `env_file`-lohkossa. Jotta sovellus toimisi oikein määritellään, että tietokantopalvelun on oltava käynnissä ennen sovellusta `depends_on`-lohkossa. 
 
-Tietokantapalvelimen `volumes`-lohkossa kerrotaan, että hakemiston `/var/lib/postgresql` sisältö tallennetaan taltioon `db`. Varsinainen taltio luodaan viimeisessä lokossa `volumes`. Sen pitää olla samalla tasolla `services`-lohkon kanssa.
+Tietokantapalvelimen `volumes`-lohkossa kerrotaan, että hakemiston `/var/lib/postgresql` sisältö tallennetaan taltioon `db`. Varsinainen taltio luodaan viimeisessä lohkossa `volumes`. Sen pitää olla samalla tasolla `services`-lohkon kanssa.
