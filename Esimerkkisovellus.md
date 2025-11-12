@@ -98,19 +98,60 @@ dotenv.config();
 
 Kirjoitetaan ohjelmakoodi ja tehdään siihen tarvittavat viittaukset ympäristömuuttujiin. Seuraavassa esimerkissä luetaan tietokantayhteyden tiedot ympäristömuuttujista:
 
+Ympäristömuuttujat on määritelty `.env`-tiedostoon seuraavasti:
+
+```
+RUN_ENV=prod
+POSTGRESQL_USER=postgres 
+POSTGRESQL_USER_PASSWORD=Q2werty7 
+POSTGRESQL_DB=kontit
+POSTGRESQL_DEV_HOST=localhost 
+POSTGRESQL_PROD_HOST=postgresql
+POSTGRESQL_CONTAINER_PORT=5432
+POSTGRESQL_USER_PORT=5434
+APP_CONTAINER_PORT=8080
+APP_USER_PORT=8080
+```
+Asetukset luetaan `.env`-tiedostosta moduulissa `dbOperations.js`. Moduuli julkaisee ne käytettäväksi pääohjelmassa `app.js`.
 ```javascript
+// A MODULE FOR ACCESSING POSTGRESQL DATABASES
+// ===========================================
+
+// EXTERNAL LIBARIES
+// -----------------
+
+// Library for handling .env variables
+const dotenv = require('dotenv');
+
+// Class for creating PG-pool objects using PG library
+const Pool = require('pg').Pool
+
 // SETTINGS
 // --------
 
-// Initialize .env for use
+// Initialize .env for use and save variables to be exported
 dotenv.config();
+const currentEnv = process.env;
 
-// Read environment variables from .env
-const HOST = process.env.POSTGRESQL_HOST
-const PORT = process.env.POSTGRESQL_USER_PORT
-const DATABASE= process.env.POSTGRESQL_DB
-const USER = process.env.POSTGRESQL_USER
-const PASSWORD = process.env.POSTGRESQL_USER_PASSWORD
+// Define variables to store database host name and port
+let HOST = ''
+let PORT = ''
+
+// Read RUN_ENV to change between production and development
+if (currentEnv.RUN_ENV == 'dev') {
+    // Read development environment variables from .env
+    HOST = currentEnv.POSTGRESQL_DEV_HOST; // localhost
+    PORT = currentEnv.POSTGRESQL_USER_PORT; // 5434   
+} else {
+    // Read production environment variables
+    HOST = currentEnv.POSTGRESQL_PROD_HOST; // Container postgresql
+    PORT = currentEnv.POSTGRESQL_CONTAINER_PORT; // Container port 5432
+};
+
+// Define independent variables for connection settings
+const DATABASE = currentEnv.POSTGRESQL_DB;
+const USER = currentEnv.POSTGRESQL_USER;
+const PASSWORD = currentEnv.POSTGRESQL_USER_PASSWORD;
 
 // Database connection settings
 const connection = {
