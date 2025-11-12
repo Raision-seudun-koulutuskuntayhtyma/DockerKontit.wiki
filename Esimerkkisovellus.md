@@ -207,5 +207,7 @@ CMD [ "node" , "app.js" ]
 
     
 ```
-# Verkot ja taltiot
+# 8. Verkot ja taltiot
 Sovelluksen luominen luo uuden verkon kontteja varten, joten erillistä verkkomääritystä ei tarvita. Jotta tietokantaan tallennetut tiedot eivät poistuisi mahdollisen tietokantakontin uudelleen rakentamisen yhteydessä tarvitaan taltio tietojen pysyvään säilytykseen. Se luodaan **Docker Volume**-taltiona ja sen nimeksi annetaan `db`. Luonti tehdään Docker compose komennolla.
+
+# 9. Docker Compose
