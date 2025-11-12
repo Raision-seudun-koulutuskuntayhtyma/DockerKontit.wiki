@@ -240,3 +240,8 @@ volumes:
 Jos tietokantapalvelimen levykuvaa ei ole aikaisemmin ladattu, pitää kirjautua Docker Hub -repositorioon. Jos lataus on tehty, kontti luodaan aiemmin ladatusta kuvasta. Varsinaisen sovelluksen `app` ohjeissa määritellään `build`-lohkossa juurihakemisto `.` ja tiedosto `Dockerfile` joiden perusteella kontti luodaan. Ympäristömuuttujien hakemiston nimi ja sijainti kerrotaan `env_file`-lohkossa. Jotta sovellus toimisi oikein määritellään, että tietokantopalvelun on oltava käynnissä ennen sovellusta `depends_on`-lohkossa. 
 
 Tietokantapalvelimen `volumes`-lohkossa kerrotaan, että hakemiston `/var/lib/postgresql` sisältö tallennetaan taltioon `db`. Varsinainen taltio luodaan viimeisessä lohkossa `volumes`. Sen pitää olla samalla tasolla `services`-lohkon kanssa.
+
+# 10. Sovelluksen luominen
+Sovelluksen voi luoda projektihakemiston juuressa komennolla `docker compose up` tai Visual Studio Coden Dockerlaajennuksen avulla klikkaamalla `compose.yml`-tiedostossa näkyvää `Run All Services`-linkkiä.
+
+![Docker laajennuksen Compose-työkalu](https://github.com/Raision-seudun-koulutuskuntayhtyma/DockerKontit/blob/dev-nodeapp/docs/pictures/Compose.png)
