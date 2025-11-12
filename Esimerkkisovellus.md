@@ -112,7 +112,8 @@ POSTGRESQL_USER_PORT=5434
 APP_CONTAINER_PORT=8080
 APP_USER_PORT=8080
 ```
-Asetukset luetaan `.env`-tiedostosta moduulissa `dbOperations.js`. Moduuli julkaisee ne käytettäväksi pääohjelmassa `app.js`.
+Asetukset luetaan `.env`-tiedostosta moduulissa `dbOperations.js`. Moduuli julkaisee ne käytettäväksi pääohjelmassa `app.js`. Tietokantapalvelin tiedot ovat erilaisia sovelluskehityksen ja tuotannon aikana. Tätä ohjataan ympäristömuuttujalla `RUN_ENV`. Tämän perusteella valitaan oikeat osoitteet ja porttinumerot.
+
 ```javascript
 // A MODULE FOR ACCESSING POSTGRESQL DATABASES
 // ===========================================
@@ -164,4 +165,9 @@ const connection = {
 
 // Create a new Pool object for queries
 const pool = new Pool(connection);
+
+...
+
+// Export properties and functions needed by the main app
+module.exports = {currentEnv, connection, getContainerData}
 ```
