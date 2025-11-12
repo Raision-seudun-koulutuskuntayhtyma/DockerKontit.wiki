@@ -211,3 +211,32 @@ CMD [ "node" , "app.js" ]
 Sovelluksen luominen luo uuden verkon kontteja varten, joten erillistä verkkomääritystä ei tarvita. Jotta tietokantaan tallennetut tiedot eivät poistuisi mahdollisen tietokantakontin uudelleen rakentamisen yhteydessä tarvitaan taltio tietojen pysyvään säilytykseen. Se luodaan **Docker Volume**-taltiona ja sen nimeksi annetaan `db`. Luonti tehdään Docker compose komennolla.
 
 # 9. Docker Compose
+Sovelluksen ja sen tietokantapalvelimen kontit luodaan samalla kertaa määrittlemällä `compose.yml`-tiedosto. Siinä kerrotaan mitä kontteja (services) luodaan ja mitä asetuksia ne käyttävät. Tiedoston sisältö on seuraava:
+
+```yaml
+version: '3.8'
+services:
+  postgresql:
+    image: postgres:18-trixie
+    ports:  
+      - "5434:5432"
+    environment:
+      - POSTGRES_PASSWORD=Q2werty7
+    volumes:
+      - db:/var/lib/postgresql
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file: ./.env  
+    ports:
+      - "$APP_USER_PORT:$APP_CONTAINER_PORT"
+    depends_on:
+      - postgresql
+    command: node app.js
+volumes:
+  db:
+```
+Jos tietokantapalvelimen levykuvaa ei ole aikaisemmin ladattu, pitää kirjauta Docker Hub -repositorioon. Jos lataus on tehty kontti luodaan aiemmin ladatusta kuvasta. Varsinaisen sovelluksen `app` ohjeissa määritellään `build`-lohkossa juurihakemisto `.` ja tiedosto `Dockerfile` joiden perusteella kontti luodaan. Ympäristömuuttujien hakemiston nimi ja sijainti kerrotaan `env_file`-lohkossa. Jotta sovellus toimisi oikein määritellään, että tietokantopalvelun on oltava käynnissä ennen sovellusta `depends_on`-lohkossa. 
+
+Tietokantapalvelimen `volumes`-lohkossa kerrotaan, että hakemiston `/var/lib/postgresql` sisältö tallennetaan taltioon `db`. Varsinainen taltio luodaan viimeisessä lokossa `volumes`. Sen pitää olla samalla tasolla `services`-lohkon kanssa.
