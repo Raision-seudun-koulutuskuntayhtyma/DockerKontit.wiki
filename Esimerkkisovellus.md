@@ -70,7 +70,7 @@ Tietokantaan ja portteihin liittyvät asetukset määritellään `.env`-tiedosto
 
 | Ympristömuuttuja | Arvo | Käyttötarkoitus |
 |---|---|---|
-`RUN_ENV` | `dev` tai `prod` | Kertoo käytetäänkö sovelluskehityksen (dev) vai tuotannon osoitteita ja porttinumeroita.
+`RUN_ENV` | `dev` tai `prod` | Kertoo käytetäänkö sovelluskehityksen (dev) vai tuotannon (prod) osoitteita ja porttinumeroita.
 `POSTGRESQL_DEV_HOST` | `localhost` | Sovelluskehityksen aikainen koneen nimi, yhdistää tietokannan julkaistuun sokettiin (localhost:5433)
 `POSTGRESQL_PROD_HOST` | `postgresql` | Tuotannossa Postgresql-kontin nimi ks. `compose.yml`.
 `POSTGRESQL_USER` | `postgres` | Käyttäjätunnus, jolla muodostetaan yhteys PostgreSQL-palvelimeen 
