@@ -241,6 +241,8 @@ Jos tietokantapalvelimen levykuvaa ei ole aikaisemmin ladattu, pitää kirjautua
 
 Tietokantapalvelimen `volumes`-lohkossa kerrotaan, että hakemiston `/var/lib/postgresql` sisältö tallennetaan taltioon `db`. Varsinainen taltio luodaan viimeisessä lohkossa `volumes`. Sen pitää olla samalla tasolla `services`-lohkon kanssa.
 
+> :bulb: PostgreSQL-palvelimen ympäristömuuttujiin voi lisätä `LANG=fi_FI.utf8` -rivin, jolloin tietokannat käyttävät oletuksena oikeaa aakkostusta.
+
 # 10. Sovelluksen luominen
 Sovelluksen voi luoda projektihakemiston juuressa komennolla `docker compose up` tai Visual Studio Coden Dockerlaajennuksen avulla klikkaamalla `compose.yml`-tiedostossa näkyvää `Run All Services`-linkkiä.
 
